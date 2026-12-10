@@ -272,6 +272,30 @@ nav a.active{color:#F25C8A}
 .fb-thanks .big{font-size:54px}
 .fb-thanks h3{font-size:24px;font-weight:900;margin:10px 0 8px}
 .fb-thanks p{color:#4A4258;font-weight:600;line-height:1.65}
+
+/* wishlist, demo, launches, reviews, tracking */
+.wish{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;border:2.5px solid #141210;background:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 #141210;transition:transform .2s;z-index:3;color:#C9BFD8}
+.wish:hover{transform:scale(1.12) rotate(-6deg)}
+.wish.on{color:#F25C8A;background:#FFE9F1}
+.wish-count{position:absolute;top:-6px;right:-8px;background:#F25C8A;color:#fff;border:2px solid #141210;border-radius:999px;font-size:11px;font-weight:900;min-width:20px;height:20px;display:grid;place-items:center;padding:0 4px}
+.demo-wrap{max-width:880px;margin:auto;padding:8px 22px}
+.demo-wrap video{width:100%;border-radius:26px;border:2.5px solid #141210;box-shadow:8px 8px 0 #2EC4A6;background:#000}
+.launch-grid{max-width:1120px;margin:auto;padding:8px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:800px){.launch-grid{grid-template-columns:1fr}}
+.launch{background:rgba(255,255,255,.85);border:2.5px solid #141210;border-radius:26px;padding:24px;box-shadow:6px 6px 0 #7C5CFF}
+.launch .when{display:inline-block;background:#FFF3D6;border:2px solid #141210;border-radius:999px;padding:4px 12px;font-weight:900;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+.launch h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.launch p{color:#4A4258;font-weight:600;font-size:14.5px;line-height:1.6}
+.review-empty{max-width:760px;margin:auto;padding:8px 22px;text-align:center}
+.review-card{background:rgba(255,255,255,.88);border:2.5px dashed #F25C8A;border-radius:26px;padding:34px 26px}
+.review-card .stars-big{font-size:34px;color:#FFC531;letter-spacing:4px}
+.review-card h3{font-size:21px;font-weight:900;margin:10px 0 8px}
+.review-card p{color:#4A4258;font-weight:600;line-height:1.65;margin-bottom:18px}
+.track-steps{max-width:880px;margin:auto;padding:8px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:800px){.track-steps{grid-template-columns:repeat(2,1fr)}}
+.tstep{background:rgba(255,255,255,.88);border:2.5px solid #141210;border-radius:22px;padding:20px 16px;text-align:center;box-shadow:5px 5px 0 #2EC4D6}
+.tstep .n{width:38px;height:38px;margin:0 auto 10px;border-radius:50%;background:#141210;color:#fff;font-weight:900;display:grid;place-items:center;font-size:17px}
+.tstep p{font-weight:700;font-size:14px;line-height:1.55;color:#332B45}
 </style>
 </head>
 <body>
@@ -279,6 +303,7 @@ nav a.active{color:#F25C8A}
   <a href="index.html" aria-label="Zippy Cart home"><div class="logo">🛒 Zippy<span>Cart</span><div class="tag">Shop Smart. Live Better.</div></div></a>
   <nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="services.html">Services</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><a href="contact.html" class=active>Contact</a></nav>
   <input class="search" id="search" placeholder="Search products..." aria-label="Search products">
+  <button class="trolley" id="wishBtn" aria-label="Meri Wishlist" title="Meri Wishlist">♥<span class="tcount" id="wishCount" style="background:#F25C8A">0</span></button>
   <button class="trolley" id="trolleyBtn" aria-label="Shopping trolley">🛒<span class="tcount" id="trolleyCount">0</span></button>
 </div></header>
 <main>
@@ -371,6 +396,12 @@ document.querySelectorAll('[data-trolley-add]').forEach(function(btn){
     showToast('🛒 Electric Spin Scrubber trolley mein add ho gaya!');
   });
 });
+function wishList(){try{return JSON.parse(localStorage.getItem('zc_wishlist')||'[]')}catch(e){return[]}}
+function paintWish(){var w=wishList();document.querySelectorAll('[data-wish]').forEach(function(b){b.classList.toggle('on',w.indexOf(b.getAttribute('data-wish'))>-1)});var c=document.getElementById('wishCount');if(c)c.textContent=w.length}
+document.querySelectorAll('[data-wish]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var name=b.getAttribute('data-wish'),w=wishList(),i=w.indexOf(name);if(i>-1){w.splice(i,1);showToast('Wishlist se hataya: '+name)}else{w.push(name);showToast('❤️ Wishlist me save ho gaya: '+name)}try{localStorage.setItem('zc_wishlist',JSON.stringify(w))}catch(err){}paintWish()})});
+paintWish();
+var wishBtn=document.getElementById('wishBtn');
+if(wishBtn){wishBtn.addEventListener('click',function(){var w=wishList();showToast(w.length?('❤️ Wishlist: '+w.join(', ')):'❤️ Wishlist khaali hai — product par dil dabao!')})}
 trolleyBtn.addEventListener('click',function(){
   if(tCount>0){showToast('🛒 Checkout Meesho par hoga — page khul raha hai…');setTimeout(function(){window.open(MEESHO,'_blank')},900)}
   else{showToast('🛒 Trolley khaali hai — product ke neeche 🛒 dabao!')}
